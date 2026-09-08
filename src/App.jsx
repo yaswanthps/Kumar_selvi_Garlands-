@@ -2,9 +2,12 @@ import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import FloatingPetals from './components/FloatingPetals';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import Contact from './pages/Contact';
+import { useParallaxScroll } from './hooks/useParallax';
+import './App.css';
 
 // Scroll to top component
 const ScrollToTop = () => {
@@ -17,13 +20,27 @@ const ScrollToTop = () => {
   return null;
 };
 
+// Scroll progress bar component
+const ScrollProgressBar = () => {
+  const { progress } = useParallaxScroll();
+  return (
+    <div 
+      className="scroll-progress-indicator" 
+      style={{ width: `${progress}%` }}
+      aria-hidden="true"
+    />
+  );
+};
+
 function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="app-container" style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <ScrollProgressBar />
+      <FloatingPetals count={32} />
+      <div className="app-container">
         <Navbar />
-        <main style={{ flexGrow: 1 }}>
+        <main className="main-content">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<Products />} />

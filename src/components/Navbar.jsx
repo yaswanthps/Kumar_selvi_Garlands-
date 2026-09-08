@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Flower2 } from 'lucide-react';
+import { Menu, X, Flower2, Sparkles } from 'lucide-react';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -10,7 +10,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 25);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -25,28 +25,39 @@ const Navbar = () => {
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-container">
         <Link to="/" className="navbar-logo">
-          <Flower2 className="logo-icon" size={28} />
-          <span className="logo-text">Kumar Selvi</span>
+          <div className="logo-icon-wrap">
+            <Flower2 className="logo-icon" size={26} />
+          </div>
+          <div className="logo-text-group">
+            <span className="logo-text">JAZZ</span>
+            <span className="logo-subtext">GARLANDS & FLORALS</span>
+          </div>
         </Link>
 
         <div className="menu-icon" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
+          {isOpen ? <X size={26} /> : <Menu size={26} />}
         </div>
 
         <ul className={`nav-menu ${isOpen ? 'active' : ''}`}>
           <li className="nav-item">
             <Link to="/" className={`nav-links ${location.pathname === '/' ? 'active-link' : ''}`}>
-              Home
+              <span>Home</span>
             </Link>
           </li>
           <li className="nav-item">
             <Link to="/products" className={`nav-links ${location.pathname === '/products' ? 'active-link' : ''}`}>
-              Products
+              <span>Collections</span>
             </Link>
           </li>
           <li className="nav-item">
             <Link to="/contact" className={`nav-links ${location.pathname === '/contact' ? 'active-link' : ''}`}>
-              Contact
+              <span>Custom Order</span>
+            </Link>
+          </li>
+          <li className="nav-item nav-action">
+            <Link to="/contact" className="btn btn-primary nav-order-btn">
+              <Sparkles size={14} />
+              <span>Enquire</span>
             </Link>
           </li>
         </ul>
